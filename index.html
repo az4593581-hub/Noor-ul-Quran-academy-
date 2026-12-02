@@ -22,7 +22,7 @@ footer{background:var(--deep);color:#fff;text-align:center;padding:28px 7%}foote
 </style>
 </head>
 <body>
-<header><div class="brand">☪ Noor-ul-Quran Academy</div><nav><a href="#courses">Courses</a><a href="#teacher">Teacher</a><a href="#admission">Admission</a></nav></header>
+<header><div class="brand">☪ Noor-ul-Quran Academy</div><nav><a href="#courses">Courses</a><a href="#teacher">Teacher</a><a href="#admission">Admission</a><a href="#student-account">Student Login</a></nav></header>
 <main>
 <div class="hero"><div class="eyebrow">LEARN • RECITE • UNDERSTAND</div><h1>Noor-ul-Quran Online Academy</h1><p>Learn the Holy Quran from the comfort of your home. Online classes for children and adults with individual attention and flexible scheduling.</p><a class="btn" href="#admission">Enroll Now</a></div>
 <section id="courses"><h2 class="section-title">Our Courses</h2><p class="intro">Build a strong connection with the Holy Quran through guided online lessons.</p><div class="grid">
@@ -32,6 +32,14 @@ footer{background:var(--deep);color:#fff;text-align:center;padding:28px 7%}foote
 <article class="card"><div class="icon">🎙️</div><h3>Qira'at</h3><p>Improve recitation, pronunciation, rhythm and confidence.</p></article>
 </div></section>
 <section id="teacher"><div class="teacher"><h2>Meet Your Teacher</h2><h3>Hafiz Abdullah Zulfiqar Ali</h3><p>Hafiz-e-Quran and Qari, offering Quran education with approximately 3 years of experience. Lessons are available for children and adults, with focus on Nazra, Hifz, Tajweed and Qira'at.</p><a class="btn" href="https://wa.me/923260222800">Contact on WhatsApp</a></div></section>
+
+<section id="student-account"><h2 class="section-title">Student Account</h2><p class="intro">Create your student account or sign in using your Pakistani mobile number and password. No SMS OTP is sent in this setup.</p>
+<div class="grid" style="max-width:900px;margin:auto">
+<div class="card"><h3>Create Account</h3><form id="signupForm"><input id="signupName" placeholder="Student full name" required><input id="signupPhone" type="tel" placeholder="Mobile number e.g. +923001234567" required pattern="\+?[0-9]{10,15}"><input id="signupPassword" type="password" placeholder="Create password (at least 8 characters)" minlength="8" required><select id="signupCourse"><option>Nazra Quran</option><option>Hifz-ul-Quran</option><option>Tajweed</option><option>Qira'at</option></select><button class="btn" type="submit">Sign Up</button></form></div>
+<div class="card"><h3>Student Login</h3><form id="loginForm"><input id="loginPhone" type="tel" placeholder="Mobile number e.g. +923001234567" required><input id="loginPassword" type="password" placeholder="Your password" required><button class="btn" type="submit">Login</button></form><p style="font-size:.9rem">Forgot your password? Contact the academy on WhatsApp.</p></div>
+</div><div id="authMessage" role="status" aria-live="polite" style="max-width:900px;margin:18px auto;text-align:center;font-weight:700"></div>
+<div id="studentDashboard" class="teacher" style="display:none;max-width:900px;margin:22px auto"><h2>Student Dashboard</h2><p id="studentWelcome"></p><p id="studentDetails"></p><button id="logoutButton" class="btn" type="button">Logout</button></div>
+</section>
 <section id="admission"><h2 class="section-title">Admission Inquiry</h2><p class="intro">Fill in your details and send your inquiry directly on WhatsApp.</p>
 <form id="admissionForm"><input id="student" placeholder="Student name" required><input id="age" placeholder="Age"><select id="course"><option>Nazra Quran</option><option>Hifz-ul-Quran</option><option>Tajweed</option><option>Qira'at</option></select><textarea id="message" rows="3" placeholder="Preferred class time or message"></textarea><button class="btn" type="submit">Send Inquiry on WhatsApp</button></form>
 </section>
@@ -39,5 +47,27 @@ footer{background:var(--deep);color:#fff;text-align:center;padding:28px 7%}foote
 <footer><p><strong>Noor-ul-Quran Online Academy</strong></p><p>Teacher: Hafiz Abdullah Zulfiqar Ali</p><p>WhatsApp: <a href="https://wa.me/923260222800">0326 0222800</a> · Gujranwala, Pakistan</p></footer>
 <script>
 document.getElementById('admissionForm').addEventListener('submit',function(e){e.preventDefault();const s=document.getElementById('student').value,a=document.getElementById('age').value,c=document.getElementById('course').value,m=document.getElementById('message').value;const text=`Assalam-o-Alaikum, I want admission information.\\nName: ${s}\\nAge: ${a}\\nCourse: ${c}\\nMessage: ${m}`;window.open('https://wa.me/923260222800?text='+encodeURIComponent(text),'_blank');});
+</script>
+<!-- Supabase connected using this project's URL and browser-safe publishable key. -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = 'https://ddlmsfuzqhjhdyirfuee.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_GPJVjBlhtd-_kZffgGuRCQ_kl1_UWlv';
+const authMessage = document.getElementById('authMessage');
+const dashboard = document.getElementById('studentDashboard');
+let supabaseClient = null;
+function showAuthMessage(message, isError=false){authMessage.textContent=message;authMessage.style.color=isError?'#a12828':'#064b3b';}
+function normalizePhone(value){let n=value.replace(/[^0-9]/g,'');if(n.startsWith('03'))n='92'+n.slice(1);else if(n.startsWith('0'))n='92'+n.slice(1);else if(!n.startsWith('92'))n='92'+n;return n;}
+// Phone number is used as the student's login ID via a private synthetic email alias. No SMS is sent.
+function loginAlias(phone){return normalizePhone(phone)+'@students.noorulquranacademy.com';}
+function configReady(){return SUPABASE_URL.startsWith('https://') && !SUPABASE_URL.includes('YOUR_') && !SUPABASE_ANON_KEY.includes('YOUR_');}
+if(window.supabase && configReady()){
+  supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+  async function refreshDashboard(){const {data:{user}}=await supabaseClient.auth.getUser();if(user){dashboard.style.display='block';document.getElementById('studentWelcome').textContent='Welcome, '+(user.user_metadata.full_name||'Student')+'!';document.getElementById('studentDetails').textContent='Mobile: '+(user.user_metadata.mobile||'')+' · Course: '+(user.user_metadata.course||'Not selected');}else{dashboard.style.display='none';}}
+  document.getElementById('signupForm').addEventListener('submit',async e=>{e.preventDefault();showAuthMessage('Creating your account…');const phone=normalizePhone(document.getElementById('signupPhone').value);const password=document.getElementById('signupPassword').value;const full_name=document.getElementById('signupName').value.trim();const course=document.getElementById('signupCourse').value;const email=loginAlias(phone);const {data,error}=await supabaseClient.auth.signUp({email,password,options:{data:{full_name,course,mobile:phone}}});if(error){showAuthMessage(error.message,true);return;}if(data.session){showAuthMessage('Account created successfully. You are logged in.');await refreshDashboard();}else{showAuthMessage('Account created. Please log in with your mobile number and password.');}});
+  document.getElementById('loginForm').addEventListener('submit',async e=>{e.preventDefault();showAuthMessage('Signing in…');const phone=normalizePhone(document.getElementById('loginPhone').value);const password=document.getElementById('loginPassword').value;const email=loginAlias(phone);const {error}=await supabaseClient.auth.signInWithPassword({email,password});if(error){showAuthMessage(error.message,true);return;}showAuthMessage('Login successful.');await refreshDashboard();});
+  document.getElementById('logoutButton').addEventListener('click',async()=>{const {error}=await supabaseClient.auth.signOut();if(error){showAuthMessage(error.message,true);return;}showAuthMessage('You have logged out.');await refreshDashboard();});
+  supabaseClient.auth.onAuthStateChange(()=>refreshDashboard());refreshDashboard();
+}else{showAuthMessage('Account system could not connect. Please check your internet connection and Supabase project settings.',true);}
 </script>
 </body></html>
