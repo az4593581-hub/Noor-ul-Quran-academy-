@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Noor-ul-Quran Online Academy</title>
+<meta name="description" content="Online Quran classes for children and adults: Nazra, Hifz, Tajweed and Qira'at.">
+<style>
+:root{--green:#064b3b;--deep:#032f27;--gold:#d6ad55;--cream:#fff8e9;--ink:#18352e}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--cream);line-height:1.65}
+header{background:var(--deep);color:white;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-weight:800;color:#f5d78c;font-size:1.2rem}nav a{color:white;text-decoration:none;margin:0 9px;font-size:.95rem}
+.hero{padding:76px 7%;text-align:center;color:white;background:linear-gradient(135deg,#043b30,#08745a)}
+.hero .eyebrow{color:#f5d78c;letter-spacing:2px;font-weight:700}.hero h1{font-size:clamp(2rem,6vw,3.7rem);line-height:1.2;margin:12px auto;max-width:850px}.hero p{max-width:680px;margin:16px auto 26px;color:#f4f0df}
+.btn{display:inline-block;background:var(--gold);color:#1d3027;padding:12px 22px;border-radius:30px;text-decoration:none;font-weight:800}
+section{padding:54px 7%;max-width:1150px;margin:auto}.section-title{text-align:center;color:var(--green);font-size:2rem;margin:0 0 10px}.intro{text-align:center;max-width:720px;margin:0 auto 30px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}.card{background:white;padding:24px;border-radius:16px;border:1px solid #eadfca;box-shadow:0 8px 24px #173b2b0d}.card h3{color:var(--green);margin-top:0}.icon{font-size:2rem}
+.teacher{background:#f1e8d4;border-radius:20px;padding:30px;text-align:center}.teacher h2{color:var(--green)}
+form{display:grid;gap:12px;max-width:600px;margin:auto}input,select,textarea{font:inherit;padding:13px;border:1px solid #cfc5b2;border-radius:9px;background:white}button{border:0;cursor:pointer;font:inherit}
+footer{background:var(--deep);color:#fff;text-align:center;padding:28px 7%}footer a{color:#f5d78c}
+@media(max-width:600px){nav{width:100%}nav a{margin:0 7px 0 0}.hero{padding:58px 6%}}
+</style>
+</head>
+<body>
+<header><div class="brand">☪ Noor-ul-Quran Academy</div><nav><a href="#courses">Courses</a><a href="#teacher">Teacher</a><a href="#admission">Admission</a></nav></header>
+<main>
+<div class="hero"><div class="eyebrow">LEARN • RECITE • UNDERSTAND</div><h1>Noor-ul-Quran Online Academy</h1><p>Learn the Holy Quran from the comfort of your home. Online classes for children and adults with individual attention and flexible scheduling.</p><a class="btn" href="#admission">Enroll Now</a></div>
+<section id="courses"><h2 class="section-title">Our Courses</h2><p class="intro">Build a strong connection with the Holy Quran through guided online lessons.</p><div class="grid">
+<article class="card"><div class="icon">📖</div><h3>Nazra Quran</h3><p>Learn fluent Quran reading with correct pronunciation and regular practice.</p></article>
+<article class="card"><div class="icon">🌙</div><h3>Hifz-ul-Quran</h3><p>Structured memorization lessons with revision and individual guidance.</p></article>
+<article class="card"><div class="icon">✨</div><h3>Tajweed</h3><p>Understand and apply the rules of Tajweed for accurate recitation.</p></article>
+<article class="card"><div class="icon">🎙️</div><h3>Qira'at</h3><p>Improve recitation, pronunciation, rhythm and confidence.</p></article>
+</div></section>
+<section id="teacher"><div class="teacher"><h2>Meet Your Teacher</h2><h3>Hafiz Abdullah Zulfiqar Ali</h3><p>Hafiz-e-Quran and Qari, offering Quran education with approximately 3 years of experience. Lessons are available for children and adults, with focus on Nazra, Hifz, Tajweed and Qira'at.</p><a class="btn" href="https://wa.me/923260222800">Contact on WhatsApp</a></div></section>
+<section id="admission"><h2 class="section-title">Admission Inquiry</h2><p class="intro">Fill in your details and send your inquiry directly on WhatsApp.</p>
+<form id="admissionForm"><input id="student" placeholder="Student name" required><input id="age" placeholder="Age"><select id="course"><option>Nazra Quran</option><option>Hifz-ul-Quran</option><option>Tajweed</option><option>Qira'at</option></select><textarea id="message" rows="3" placeholder="Preferred class time or message"></textarea><button class="btn" type="submit">Send Inquiry on WhatsApp</button></form>
+</section>
+</main>
+<footer><p><strong>Noor-ul-Quran Online Academy</strong></p><p>Teacher: Hafiz Abdullah Zulfiqar Ali</p><p>WhatsApp: <a href="https://wa.me/923260222800">0326 0222800</a> · Gujranwala, Pakistan</p></footer>
+<script>
+document.getElementById('admissionForm').addEventListener('submit',function(e){e.preventDefault();const s=document.getElementById('student').value,a=document.getElementById('age').value,c=document.getElementById('course').value,m=document.getElementById('message').value;const text=`Assalam-o-Alaikum, I want admission information.\\nName: ${s}\\nAge: ${a}\\nCourse: ${c}\\nMessage: ${m}`;window.open('https://wa.me/923260222800?text='+encodeURIComponent(text),'_blank');});
+</script>
+</body></html>
